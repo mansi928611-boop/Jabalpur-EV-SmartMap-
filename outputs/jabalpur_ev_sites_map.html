@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5e3fcdc4964f0007c24bea8e7ed9246e {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_5e3fcdc4964f0007c24bea8e7ed9246e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5e3fcdc4964f0007c24bea8e7ed9246e = L.map(
+                "map_5e3fcdc4964f0007c24bea8e7ed9246e",
+                {
+                    center: [22.978873759968245, 80.07466395124534],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d4828aaa6015c477e2d54e12b87ddfef = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d4828aaa6015c477e2d54e12b87ddfef.addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var marker_e869a36e1044aaa273e122b9a266c1f0 = L.marker(
+                [23.106030999999998, 79.832025],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_257b7379a444013dfc070c3f794dcf62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc189c73d29837079c388698d001c9ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f82023fe54f6124d69df94a5e111bce = $(`<div id="html_3f82023fe54f6124d69df94a5e111bce" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Parking         </div>`)[0];
+                popup_fc189c73d29837079c388698d001c9ff.setContent(html_3f82023fe54f6124d69df94a5e111bce);
+            
+        
+
+        marker_e869a36e1044aaa273e122b9a266c1f0.bindPopup(popup_fc189c73d29837079c388698d001c9ff)
+        ;
+
+        
+    
+    
+            marker_e869a36e1044aaa273e122b9a266c1f0.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e869a36e1044aaa273e122b9a266c1f0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e869a36e1044aaa273e122b9a266c1f0.setIcon(icon_257b7379a444013dfc070c3f794dcf62);
+            
+    
+            var marker_339b64b714603acc55c561c09c3586cb = L.marker(
+                [22.5958427, 80.3592403],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_4d204df587e13a8f219de926e0c15173 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df579e2603301602860f026adb4082fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bdd850cf9ecd33b4bcbe55acf954f1f3 = $(`<div id="html_bdd850cf9ecd33b4bcbe55acf954f1f3" style="width: 100.0%; height: 100.0%;">         Name: HP<br>         Type: Fuel Station         </div>`)[0];
+                popup_df579e2603301602860f026adb4082fc.setContent(html_bdd850cf9ecd33b4bcbe55acf954f1f3);
+            
+        
+
+        marker_339b64b714603acc55c561c09c3586cb.bindPopup(popup_df579e2603301602860f026adb4082fc)
+        ;
+
+        
+    
+    
+            marker_339b64b714603acc55c561c09c3586cb.bindTooltip(
+                `<div>
+                     HP
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_339b64b714603acc55c561c09c3586cb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_339b64b714603acc55c561c09c3586cb.setIcon(icon_4d204df587e13a8f219de926e0c15173);
+            
+    
+            var marker_fef52656d780711db018b12c969fc0d3 = L.marker(
+                [23.194692000000007, 79.9127312],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_14ee9626be39c59d7c8f04fc96deaa2a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2b5015cb537cb1cf4bb86e84cdac07bf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ea587741d4dfa2da62b55db6f57bb36 = $(`<div id="html_0ea587741d4dfa2da62b55db6f57bb36" style="width: 100.0%; height: 100.0%;">         Name: Indian Oil<br>         Type: Fuel Station         </div>`)[0];
+                popup_2b5015cb537cb1cf4bb86e84cdac07bf.setContent(html_0ea587741d4dfa2da62b55db6f57bb36);
+            
+        
+
+        marker_fef52656d780711db018b12c969fc0d3.bindPopup(popup_2b5015cb537cb1cf4bb86e84cdac07bf)
+        ;
+
+        
+    
+    
+            marker_fef52656d780711db018b12c969fc0d3.bindTooltip(
+                `<div>
+                     Indian Oil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fef52656d780711db018b12c969fc0d3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fef52656d780711db018b12c969fc0d3.setIcon(icon_14ee9626be39c59d7c8f04fc96deaa2a);
+            
+    
+            var marker_290980348fabb08733afa21abd9bff75 = L.marker(
+                [23.092542399999996, 80.1101539],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_0ef54c6d2338752c60082c73484e40f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_84700ad9ff512cb7f361e47cbb0a0972 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5af0910245b7840c700e9469385ab4c7 = $(`<div id="html_5af0910245b7840c700e9469385ab4c7" style="width: 100.0%; height: 100.0%;">         Name: Reliance petrol pump<br>         Type: Fuel Station         </div>`)[0];
+                popup_84700ad9ff512cb7f361e47cbb0a0972.setContent(html_5af0910245b7840c700e9469385ab4c7);
+            
+        
+
+        marker_290980348fabb08733afa21abd9bff75.bindPopup(popup_84700ad9ff512cb7f361e47cbb0a0972)
+        ;
+
+        
+    
+    
+            marker_290980348fabb08733afa21abd9bff75.bindTooltip(
+                `<div>
+                     Reliance petrol pump
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_290980348fabb08733afa21abd9bff75.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_290980348fabb08733afa21abd9bff75.setIcon(icon_0ef54c6d2338752c60082c73484e40f1);
+            
+    
+            var marker_5d0ecbafa8853aab719ea6b0fa43a7e3 = L.marker(
+                [23.0920827, 80.1100321],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_a170639033b30e50ee9355dad0f9e178 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ad282df4b81a02422c30e2310bf9f146 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec03afe9db229cc8e282e5bee03a8dc1 = $(`<div id="html_ec03afe9db229cc8e282e5bee03a8dc1" style="width: 100.0%; height: 100.0%;">         Name: Nayara Energy Petrol Pump<br>         Type: Fuel Station         </div>`)[0];
+                popup_ad282df4b81a02422c30e2310bf9f146.setContent(html_ec03afe9db229cc8e282e5bee03a8dc1);
+            
+        
+
+        marker_5d0ecbafa8853aab719ea6b0fa43a7e3.bindPopup(popup_ad282df4b81a02422c30e2310bf9f146)
+        ;
+
+        
+    
+    
+            marker_5d0ecbafa8853aab719ea6b0fa43a7e3.bindTooltip(
+                `<div>
+                     Nayara Energy Petrol Pump
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5d0ecbafa8853aab719ea6b0fa43a7e3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5d0ecbafa8853aab719ea6b0fa43a7e3.setIcon(icon_a170639033b30e50ee9355dad0f9e178);
+            
+    
+            var marker_6044ed7ab95de4d8d6cb50157e054511 = L.marker(
+                [23.096752999999993, 80.1792517],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_2de5f7242ea06856aa0b44eec378c370 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e00428ed0a34dee8a516c9582320b559 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5cfc683786494df3f958acfd27c2598f = $(`<div id="html_5cfc683786494df3f958acfd27c2598f" style="width: 100.0%; height: 100.0%;">         Name: Radhey fules<br>         Type: Fuel Station         </div>`)[0];
+                popup_e00428ed0a34dee8a516c9582320b559.setContent(html_5cfc683786494df3f958acfd27c2598f);
+            
+        
+
+        marker_6044ed7ab95de4d8d6cb50157e054511.bindPopup(popup_e00428ed0a34dee8a516c9582320b559)
+        ;
+
+        
+    
+    
+            marker_6044ed7ab95de4d8d6cb50157e054511.bindTooltip(
+                `<div>
+                     Radhey fules
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6044ed7ab95de4d8d6cb50157e054511.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6044ed7ab95de4d8d6cb50157e054511.setIcon(icon_2de5f7242ea06856aa0b44eec378c370);
+            
+    
+            var marker_a5d08464a665198dd35a8a1f6f79109a = L.marker(
+                [22.607996900000003, 80.370098],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_24319c3fed37f862883f524b99fb9133 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b4102da05158001be3a970a7ad2458d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_051b6b6bfb1d2a3dd0f09b2a778a0cbe = $(`<div id="html_051b6b6bfb1d2a3dd0f09b2a778a0cbe" style="width: 100.0%; height: 100.0%;">         Name: Reliance Petroleum<br>         Type: Fuel Station         </div>`)[0];
+                popup_b4102da05158001be3a970a7ad2458d9.setContent(html_051b6b6bfb1d2a3dd0f09b2a778a0cbe);
+            
+        
+
+        marker_a5d08464a665198dd35a8a1f6f79109a.bindPopup(popup_b4102da05158001be3a970a7ad2458d9)
+        ;
+
+        
+    
+    
+            marker_a5d08464a665198dd35a8a1f6f79109a.bindTooltip(
+                `<div>
+                     Reliance Petroleum
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a5d08464a665198dd35a8a1f6f79109a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a5d08464a665198dd35a8a1f6f79109a.setIcon(icon_24319c3fed37f862883f524b99fb9133);
+            
+    
+            var marker_d38c1410aff56e48487c38ab1c519796 = L.marker(
+                [22.6130046, 80.3698621],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_d6d492506e2e2f789ab8df1c2e619d95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1df6cd61cd007799c2fe7758f24f6a35 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_109b7215d4dec7a26c8d3c321af036a9 = $(`<div id="html_109b7215d4dec7a26c8d3c321af036a9" style="width: 100.0%; height: 100.0%;">         Name: Reliance<br>         Type: Fuel Station         </div>`)[0];
+                popup_1df6cd61cd007799c2fe7758f24f6a35.setContent(html_109b7215d4dec7a26c8d3c321af036a9);
+            
+        
+
+        marker_d38c1410aff56e48487c38ab1c519796.bindPopup(popup_1df6cd61cd007799c2fe7758f24f6a35)
+        ;
+
+        
+    
+    
+            marker_d38c1410aff56e48487c38ab1c519796.bindTooltip(
+                `<div>
+                     Reliance
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d38c1410aff56e48487c38ab1c519796.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d38c1410aff56e48487c38ab1c519796.setIcon(icon_d6d492506e2e2f789ab8df1c2e619d95);
+            
+    
+            var marker_79264a9e94c1ef76c2747fb2b49a4740 = L.marker(
+                [22.6495767, 80.3453709],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_8c21f7f51b7b59861c1cf8205dd51e65 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4553604b17845ef5c09255c15c576e6b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6275b54f763d2f0b972a9e41fa76c5a = $(`<div id="html_a6275b54f763d2f0b972a9e41fa76c5a" style="width: 100.0%; height: 100.0%;">         Name: Maikalsuta Fuel Pump<br>         Type: Fuel Station         </div>`)[0];
+                popup_4553604b17845ef5c09255c15c576e6b.setContent(html_a6275b54f763d2f0b972a9e41fa76c5a);
+            
+        
+
+        marker_79264a9e94c1ef76c2747fb2b49a4740.bindPopup(popup_4553604b17845ef5c09255c15c576e6b)
+        ;
+
+        
+    
+    
+            marker_79264a9e94c1ef76c2747fb2b49a4740.bindTooltip(
+                `<div>
+                     Maikalsuta Fuel Pump
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_79264a9e94c1ef76c2747fb2b49a4740.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_79264a9e94c1ef76c2747fb2b49a4740.setIcon(icon_8c21f7f51b7b59861c1cf8205dd51e65);
+            
+    
+            var marker_dd8c8b01c569d065c13a68e58440d606 = L.marker(
+                [22.6637501, 80.3315059],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_e228af6ad77f9bf1858536f6ee96386b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cb5056f83898444e89ce4c79334573bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd50b70ff30611f3aac78b3bf9ede44b = $(`<div id="html_dd50b70ff30611f3aac78b3bf9ede44b" style="width: 100.0%; height: 100.0%;">         Name: Indian Oil<br>         Type: Fuel Station         </div>`)[0];
+                popup_cb5056f83898444e89ce4c79334573bd.setContent(html_dd50b70ff30611f3aac78b3bf9ede44b);
+            
+        
+
+        marker_dd8c8b01c569d065c13a68e58440d606.bindPopup(popup_cb5056f83898444e89ce4c79334573bd)
+        ;
+
+        
+    
+    
+            marker_dd8c8b01c569d065c13a68e58440d606.bindTooltip(
+                `<div>
+                     Indian Oil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_dd8c8b01c569d065c13a68e58440d606.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dd8c8b01c569d065c13a68e58440d606.setIcon(icon_e228af6ad77f9bf1858536f6ee96386b);
+            
+    
+            var marker_54412847858a0d9cf945acfaa978ada9 = L.marker(
+                [22.604544800000003, 80.3704624],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_20cd38e0a4be6dd20c95f49b4c30eabf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_48eaa03dedf7ff51679d859a6498de0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28c103f07ba84657b5a210985e46ba8f = $(`<div id="html_28c103f07ba84657b5a210985e46ba8f" style="width: 100.0%; height: 100.0%;">         Name: IOCL Petrol pump<br>         Type: Fuel Station         </div>`)[0];
+                popup_48eaa03dedf7ff51679d859a6498de0f.setContent(html_28c103f07ba84657b5a210985e46ba8f);
+            
+        
+
+        marker_54412847858a0d9cf945acfaa978ada9.bindPopup(popup_48eaa03dedf7ff51679d859a6498de0f)
+        ;
+
+        
+    
+    
+            marker_54412847858a0d9cf945acfaa978ada9.bindTooltip(
+                `<div>
+                     IOCL Petrol pump
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_54412847858a0d9cf945acfaa978ada9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_54412847858a0d9cf945acfaa978ada9.setIcon(icon_20cd38e0a4be6dd20c95f49b4c30eabf);
+            
+    
+            var marker_b7ea2b20371766af16bca6d509f0d3c6 = L.marker(
+                [23.0398109, 80.4417957],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_52659aa57a0d96e16263c0fed6aaaaa2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ea2cff3104526db0624be029faf8c70 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_64f8a86c69e27f6e706f6bc2e8537d58 = $(`<div id="html_64f8a86c69e27f6e706f6bc2e8537d58" style="width: 100.0%; height: 100.0%;">         Name: Indian Oil<br>         Type: Fuel Station         </div>`)[0];
+                popup_5ea2cff3104526db0624be029faf8c70.setContent(html_64f8a86c69e27f6e706f6bc2e8537d58);
+            
+        
+
+        marker_b7ea2b20371766af16bca6d509f0d3c6.bindPopup(popup_5ea2cff3104526db0624be029faf8c70)
+        ;
+
+        
+    
+    
+            marker_b7ea2b20371766af16bca6d509f0d3c6.bindTooltip(
+                `<div>
+                     Indian Oil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b7ea2b20371766af16bca6d509f0d3c6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b7ea2b20371766af16bca6d509f0d3c6.setIcon(icon_52659aa57a0d96e16263c0fed6aaaaa2);
+            
+    
+            var marker_83e9a7a3175c4482ddc9cb540ee30d9e = L.marker(
+                [23.181168899999996, 80.6858739],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_c71e3227e1f3565a02fdc6c6ac43bd50 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1690cef75768369d91e0e7f8bae11018 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3a84df64c6fd190e7e223c823e1c537 = $(`<div id="html_e3a84df64c6fd190e7e223c823e1c537" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_1690cef75768369d91e0e7f8bae11018.setContent(html_e3a84df64c6fd190e7e223c823e1c537);
+            
+        
+
+        marker_83e9a7a3175c4482ddc9cb540ee30d9e.bindPopup(popup_1690cef75768369d91e0e7f8bae11018)
+        ;
+
+        
+    
+    
+            marker_83e9a7a3175c4482ddc9cb540ee30d9e.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_83e9a7a3175c4482ddc9cb540ee30d9e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_83e9a7a3175c4482ddc9cb540ee30d9e.setIcon(icon_c71e3227e1f3565a02fdc6c6ac43bd50);
+            
+    
+            var marker_b4350cd16c906db4d88def9cc928e643 = L.marker(
+                [23.200902999999997, 80.0909523],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_f8ee2ab01dda6d179f54034058ed75b4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_77db4cce2a9650b1953da34e653b7125 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_212601b9d660e4e5cba0ec933c20600d = $(`<div id="html_212601b9d660e4e5cba0ec933c20600d" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_77db4cce2a9650b1953da34e653b7125.setContent(html_212601b9d660e4e5cba0ec933c20600d);
+            
+        
+
+        marker_b4350cd16c906db4d88def9cc928e643.bindPopup(popup_77db4cce2a9650b1953da34e653b7125)
+        ;
+
+        
+    
+    
+            marker_b4350cd16c906db4d88def9cc928e643.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b4350cd16c906db4d88def9cc928e643.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b4350cd16c906db4d88def9cc928e643.setIcon(icon_f8ee2ab01dda6d179f54034058ed75b4);
+            
+    
+            var marker_a46c239cf7390cec22f279cd5b72fbf8 = L.marker(
+                [23.231444799999995, 80.22318860000001],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_824cf40786f32a1f7aad14ef0dd7f4b2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70d583a0db6ab73477e08371f42ff8b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8fa77bdd02cc2e7b26e68e776682ecc7 = $(`<div id="html_8fa77bdd02cc2e7b26e68e776682ecc7" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_70d583a0db6ab73477e08371f42ff8b8.setContent(html_8fa77bdd02cc2e7b26e68e776682ecc7);
+            
+        
+
+        marker_a46c239cf7390cec22f279cd5b72fbf8.bindPopup(popup_70d583a0db6ab73477e08371f42ff8b8)
+        ;
+
+        
+    
+    
+            marker_a46c239cf7390cec22f279cd5b72fbf8.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a46c239cf7390cec22f279cd5b72fbf8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a46c239cf7390cec22f279cd5b72fbf8.setIcon(icon_824cf40786f32a1f7aad14ef0dd7f4b2);
+            
+    
+            var marker_f2e1f44cdd63f63418b3843c9de80804 = L.marker(
+                [23.129374399999996, 79.9652787],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_53239147ba467accf1992185bc45f752 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc8c584c246435ca9750a87a7aad1c2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_93683728b1d6a990c0153a69399d71b0 = $(`<div id="html_93683728b1d6a990c0153a69399d71b0" style="width: 100.0%; height: 100.0%;">         Name: Indian Oil Fuel station<br>         Type: Fuel Station         </div>`)[0];
+                popup_fc8c584c246435ca9750a87a7aad1c2b.setContent(html_93683728b1d6a990c0153a69399d71b0);
+            
+        
+
+        marker_f2e1f44cdd63f63418b3843c9de80804.bindPopup(popup_fc8c584c246435ca9750a87a7aad1c2b)
+        ;
+
+        
+    
+    
+            marker_f2e1f44cdd63f63418b3843c9de80804.bindTooltip(
+                `<div>
+                     Indian Oil Fuel station
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f2e1f44cdd63f63418b3843c9de80804.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f2e1f44cdd63f63418b3843c9de80804.setIcon(icon_53239147ba467accf1992185bc45f752);
+            
+    
+            var marker_ade70da62309b833788e6d9f84074ec2 = L.marker(
+                [22.600623100000004, 79.6114962],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_9b0441c31f550e8b428362e81e777440 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_475d661cd35a10b203a3040f788b9597 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30ec06e79fca0e7e5fca91e4635da423 = $(`<div id="html_30ec06e79fca0e7e5fca91e4635da423" style="width: 100.0%; height: 100.0%;">         Name: Bharat Petroleum Corporation Limited<br>         Type: Fuel Station         </div>`)[0];
+                popup_475d661cd35a10b203a3040f788b9597.setContent(html_30ec06e79fca0e7e5fca91e4635da423);
+            
+        
+
+        marker_ade70da62309b833788e6d9f84074ec2.bindPopup(popup_475d661cd35a10b203a3040f788b9597)
+        ;
+
+        
+    
+    
+            marker_ade70da62309b833788e6d9f84074ec2.bindTooltip(
+                `<div>
+                     Bharat Petroleum Corporation Limited
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ade70da62309b833788e6d9f84074ec2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ade70da62309b833788e6d9f84074ec2.setIcon(icon_9b0441c31f550e8b428362e81e777440);
+            
+    
+            var marker_1039d799aa5a555b4057b42d7356004d = L.marker(
+                [22.6029908, 79.5961028],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_cff1b560d14ef6a202176ab5fc9bec85 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_00dd529b22b002a45b68b85d969f0279 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_08868cae2798fdbebab703f16f1da315 = $(`<div id="html_08868cae2798fdbebab703f16f1da315" style="width: 100.0%; height: 100.0%;">         Name: Indian Oil<br>         Type: Fuel Station         </div>`)[0];
+                popup_00dd529b22b002a45b68b85d969f0279.setContent(html_08868cae2798fdbebab703f16f1da315);
+            
+        
+
+        marker_1039d799aa5a555b4057b42d7356004d.bindPopup(popup_00dd529b22b002a45b68b85d969f0279)
+        ;
+
+        
+    
+    
+            marker_1039d799aa5a555b4057b42d7356004d.bindTooltip(
+                `<div>
+                     Indian Oil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1039d799aa5a555b4057b42d7356004d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1039d799aa5a555b4057b42d7356004d.setIcon(icon_cff1b560d14ef6a202176ab5fc9bec85);
+            
+    
+            var marker_8ba46e1590d1a61afc02f8a819872d01 = L.marker(
+                [23.414576816057117, 80.07623698248415],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_601f13fd19ce6844a04d706edccc463c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_041fbfd806e9572b24df1c08b92e02e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6160123bd438d2af909709c07327bc5 = $(`<div id="html_a6160123bd438d2af909709c07327bc5" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_041fbfd806e9572b24df1c08b92e02e0.setContent(html_a6160123bd438d2af909709c07327bc5);
+            
+        
+
+        marker_8ba46e1590d1a61afc02f8a819872d01.bindPopup(popup_041fbfd806e9572b24df1c08b92e02e0)
+        ;
+
+        
+    
+    
+            marker_8ba46e1590d1a61afc02f8a819872d01.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8ba46e1590d1a61afc02f8a819872d01.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ba46e1590d1a61afc02f8a819872d01.setIcon(icon_601f13fd19ce6844a04d706edccc463c);
+            
+    
+            var marker_b05b0f5338050e2bc9cd81a4a1365260 = L.marker(
+                [23.18587248468723, 80.05875819617336],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_7ba1f5c5dfc9eaad46647279ca4f7913 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d6826caeafdc133b887e4625a235ceb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bfbadb872d8a5bdb39bfc923f8655fdd = $(`<div id="html_bfbadb872d8a5bdb39bfc923f8655fdd" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Parking         </div>`)[0];
+                popup_4d6826caeafdc133b887e4625a235ceb.setContent(html_bfbadb872d8a5bdb39bfc923f8655fdd);
+            
+        
+
+        marker_b05b0f5338050e2bc9cd81a4a1365260.bindPopup(popup_4d6826caeafdc133b887e4625a235ceb)
+        ;
+
+        
+    
+    
+            marker_b05b0f5338050e2bc9cd81a4a1365260.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b05b0f5338050e2bc9cd81a4a1365260.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b05b0f5338050e2bc9cd81a4a1365260.setIcon(icon_7ba1f5c5dfc9eaad46647279ca4f7913);
+            
+    
+            var marker_c44a3c3e90c2db26b50475f8a2cf9bca = L.marker(
+                [23.100319979158456, 80.16580640591768],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_0a8948b192c20efec23221449ae653a5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_730870b8332ba8b4e3e59fa91f8ddbb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2224def2b95baa3ae4edad0622f1297b = $(`<div id="html_2224def2b95baa3ae4edad0622f1297b" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_730870b8332ba8b4e3e59fa91f8ddbb3.setContent(html_2224def2b95baa3ae4edad0622f1297b);
+            
+        
+
+        marker_c44a3c3e90c2db26b50475f8a2cf9bca.bindPopup(popup_730870b8332ba8b4e3e59fa91f8ddbb3)
+        ;
+
+        
+    
+    
+            marker_c44a3c3e90c2db26b50475f8a2cf9bca.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c44a3c3e90c2db26b50475f8a2cf9bca.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c44a3c3e90c2db26b50475f8a2cf9bca.setIcon(icon_0a8948b192c20efec23221449ae653a5);
+            
+    
+            var marker_f03f3fd032d59d8bafdedbc6ddb7e399 = L.marker(
+                [23.177904347831788, 79.9249504064214],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_6c152b8ce1db9315b03ab10a87a56d15 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e9b5f1d70f069ecd24333a91e0dac27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4d58cb2aa56717101a1f577140e2f5c3 = $(`<div id="html_4d58cb2aa56717101a1f577140e2f5c3" style="width: 100.0%; height: 100.0%;">         Name: Agrawal Motors<br>         Type: Fuel Station         </div>`)[0];
+                popup_6e9b5f1d70f069ecd24333a91e0dac27.setContent(html_4d58cb2aa56717101a1f577140e2f5c3);
+            
+        
+
+        marker_f03f3fd032d59d8bafdedbc6ddb7e399.bindPopup(popup_6e9b5f1d70f069ecd24333a91e0dac27)
+        ;
+
+        
+    
+    
+            marker_f03f3fd032d59d8bafdedbc6ddb7e399.bindTooltip(
+                `<div>
+                     Agrawal Motors
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f03f3fd032d59d8bafdedbc6ddb7e399.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f03f3fd032d59d8bafdedbc6ddb7e399.setIcon(icon_6c152b8ce1db9315b03ab10a87a56d15);
+            
+    
+            var marker_2359fefe2d28fefbc9f7f8c1e769d7b5 = L.marker(
+                [23.186041148910473, 80.05492554989368],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_8d85131fc0d9f44de2c724b68d821455 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8db4ac1904bb990c09548e9fd856390e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ae2d67fa05210b107d39f801b3d4621 = $(`<div id="html_1ae2d67fa05210b107d39f801b3d4621" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Parking         </div>`)[0];
+                popup_8db4ac1904bb990c09548e9fd856390e.setContent(html_1ae2d67fa05210b107d39f801b3d4621);
+            
+        
+
+        marker_2359fefe2d28fefbc9f7f8c1e769d7b5.bindPopup(popup_8db4ac1904bb990c09548e9fd856390e)
+        ;
+
+        
+    
+    
+            marker_2359fefe2d28fefbc9f7f8c1e769d7b5.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2359fefe2d28fefbc9f7f8c1e769d7b5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2359fefe2d28fefbc9f7f8c1e769d7b5.setIcon(icon_8d85131fc0d9f44de2c724b68d821455);
+            
+    
+            var marker_1eb508309a32e18d1e43eee202157bb7 = L.marker(
+                [23.126673121968995, 79.9667581902396],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_5e31d265164c5c62f6dfab963ce3b5dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8896a90252841cac317080c840cc9238 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_511b8ebd0cd450321622c657a45ac304 = $(`<div id="html_511b8ebd0cd450321622c657a45ac304" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Parking         </div>`)[0];
+                popup_8896a90252841cac317080c840cc9238.setContent(html_511b8ebd0cd450321622c657a45ac304);
+            
+        
+
+        marker_1eb508309a32e18d1e43eee202157bb7.bindPopup(popup_8896a90252841cac317080c840cc9238)
+        ;
+
+        
+    
+    
+            marker_1eb508309a32e18d1e43eee202157bb7.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1eb508309a32e18d1e43eee202157bb7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1eb508309a32e18d1e43eee202157bb7.setIcon(icon_5e31d265164c5c62f6dfab963ce3b5dd);
+            
+    
+            var marker_48b141434e16569797aebd294e46231d = L.marker(
+                [22.773636319927856, 79.73014620445385],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_2b24911edc54734d78881be12d1b619c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dc1b1953fad9931ceec133a5f05e700b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10842c8573fcf6dbcf5037850b048c70 = $(`<div id="html_10842c8573fcf6dbcf5037850b048c70" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_dc1b1953fad9931ceec133a5f05e700b.setContent(html_10842c8573fcf6dbcf5037850b048c70);
+            
+        
+
+        marker_48b141434e16569797aebd294e46231d.bindPopup(popup_dc1b1953fad9931ceec133a5f05e700b)
+        ;
+
+        
+    
+    
+            marker_48b141434e16569797aebd294e46231d.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_48b141434e16569797aebd294e46231d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_48b141434e16569797aebd294e46231d.setIcon(icon_2b24911edc54734d78881be12d1b619c);
+            
+    
+            var marker_a7729192f9015136f3d231c074bcf190 = L.marker(
+                [22.77399067804206, 79.72917181012336],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_d8dde0292736d1729a171f2848cb2f27 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_96f0c5532ee325e90b6956c252e729e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0acb48ef3c81988f19f0cd89915521a8 = $(`<div id="html_0acb48ef3c81988f19f0cd89915521a8" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_96f0c5532ee325e90b6956c252e729e2.setContent(html_0acb48ef3c81988f19f0cd89915521a8);
+            
+        
+
+        marker_a7729192f9015136f3d231c074bcf190.bindPopup(popup_96f0c5532ee325e90b6956c252e729e2)
+        ;
+
+        
+    
+    
+            marker_a7729192f9015136f3d231c074bcf190.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a7729192f9015136f3d231c074bcf190.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a7729192f9015136f3d231c074bcf190.setIcon(icon_d8dde0292736d1729a171f2848cb2f27);
+            
+    
+            var marker_f11688df391097ee9d9bca40a389b06c = L.marker(
+                [22.730319503243663, 79.7130168252591],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_ffca7512c69d984051793bbe8a2f18b6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_475246176fff2a922a35942b1135d30b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_716776d510694c95b90779d5fc0f5bd8 = $(`<div id="html_716776d510694c95b90779d5fc0f5bd8" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_475246176fff2a922a35942b1135d30b.setContent(html_716776d510694c95b90779d5fc0f5bd8);
+            
+        
+
+        marker_f11688df391097ee9d9bca40a389b06c.bindPopup(popup_475246176fff2a922a35942b1135d30b)
+        ;
+
+        
+    
+    
+            marker_f11688df391097ee9d9bca40a389b06c.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f11688df391097ee9d9bca40a389b06c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f11688df391097ee9d9bca40a389b06c.setIcon(icon_ffca7512c69d984051793bbe8a2f18b6);
+            
+    
+            var marker_62068ca727a3ea2fca29bee82ff1871d = L.marker(
+                [22.69670011404639, 79.68823317625676],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_6780279fd1af5261dc95eba4aa51a3bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_437085ded742a382bf9d052b1b00d04d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0cb8c7579dca17154b69449e84f8bc33 = $(`<div id="html_0cb8c7579dca17154b69449e84f8bc33" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_437085ded742a382bf9d052b1b00d04d.setContent(html_0cb8c7579dca17154b69449e84f8bc33);
+            
+        
+
+        marker_62068ca727a3ea2fca29bee82ff1871d.bindPopup(popup_437085ded742a382bf9d052b1b00d04d)
+        ;
+
+        
+    
+    
+            marker_62068ca727a3ea2fca29bee82ff1871d.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_62068ca727a3ea2fca29bee82ff1871d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_62068ca727a3ea2fca29bee82ff1871d.setIcon(icon_6780279fd1af5261dc95eba4aa51a3bc);
+            
+    
+            var marker_5fa31bf51630804b3ff029f9f7bc6c5a = L.marker(
+                [23.109638076712674, 79.87424575036945],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_03147541fcfe17b29e751eb1d15c6d19 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_66ad9942b383de2a6ebe1dd6169e7a5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1a33cd18d4167868dea1bed6f5b40dc = $(`<div id="html_b1a33cd18d4167868dea1bed6f5b40dc" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Parking         </div>`)[0];
+                popup_66ad9942b383de2a6ebe1dd6169e7a5e.setContent(html_b1a33cd18d4167868dea1bed6f5b40dc);
+            
+        
+
+        marker_5fa31bf51630804b3ff029f9f7bc6c5a.bindPopup(popup_66ad9942b383de2a6ebe1dd6169e7a5e)
+        ;
+
+        
+    
+    
+            marker_5fa31bf51630804b3ff029f9f7bc6c5a.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5fa31bf51630804b3ff029f9f7bc6c5a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5fa31bf51630804b3ff029f9f7bc6c5a.setIcon(icon_03147541fcfe17b29e751eb1d15c6d19);
+            
+    
+            var marker_8f989597d928e49d2e47173c75414ec4 = L.marker(
+                [23.78740740846071, 80.35224733976766],
+                {
+}
+            ).addTo(map_5e3fcdc4964f0007c24bea8e7ed9246e);
+        
+    
+            var icon_49aae0011aaf564b40a220a9ccbaa6f0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5247fe849ddb7f3f93528367861664c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f40250e9c2602e8a21934a3bd02b680 = $(`<div id="html_9f40250e9c2602e8a21934a3bd02b680" style="width: 100.0%; height: 100.0%;">         Name: Name unavailable<br>         Type: Fuel Station         </div>`)[0];
+                popup_b5247fe849ddb7f3f93528367861664c.setContent(html_9f40250e9c2602e8a21934a3bd02b680);
+            
+        
+
+        marker_8f989597d928e49d2e47173c75414ec4.bindPopup(popup_b5247fe849ddb7f3f93528367861664c)
+        ;
+
+        
+    
+    
+            marker_8f989597d928e49d2e47173c75414ec4.bindTooltip(
+                `<div>
+                     Name unavailable
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8f989597d928e49d2e47173c75414ec4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8f989597d928e49d2e47173c75414ec4.setIcon(icon_49aae0011aaf564b40a220a9ccbaa6f0);
+            
+</script>
+</html>
